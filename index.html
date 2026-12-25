@@ -517,21 +517,14 @@
       animation: spin 6s linear infinite;
     }
 
-    .music-player {
-      padding: 48px 24px;
-      text-align: center;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
+    #youtubePlayer {
+      position: fixed;
+      top: 0;
+      left: -1000px;
+      width: 200px;
+      height: 200px;
+      overflow: hidden;
     }
-
-    .music-player iframe {
-      display: block;
-      width: min(360px, 100%);
-      height: 203px;
-      margin: 20px auto 0;
-      border: 0;
-    }
-
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -727,11 +720,7 @@
     </section>
   </main>
 
-  <section class="music-player" aria-label="Lagu pengiring">
-    <span class="section-tag">Lagu Pengiring</span>
-    <h2 class="section-title">Musik untuk Hari Bahagia</h2>
-    <div id="youtubePlayer"></div>
-  </section>
+  <div id="youtubePlayer" aria-hidden="true"></div>
 
   <footer>
     <p class="serif" style="font-size: 1.7rem; color: var(--gold); margin-bottom: 6px;">Aditya &amp; Clarissa</p>
@@ -772,6 +761,8 @@
         height: '203',
         videoId,
         playerVars: {
+          autoplay: 0,
+          controls: 0,
           playsinline: 1,
           loop: 1,
           playlist: videoId
