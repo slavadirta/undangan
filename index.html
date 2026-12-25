@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f332b" />
+  <title>The Wedding of Nadia & Bagas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1f332b; --cream:#f7f3ea; --sage:#a6b5a1; --gold:#b9975b; --paper:#fffdf8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"Manrope",sans-serif; }
+    body.locked { overflow:hidden; }
+    .cover { position:fixed; inset:0; z-index:50; display:grid; place-items:center; text-align:center; color:white;
+      background:linear-gradient(150deg,rgba(20,43,34,.64),rgba(31,51,43,.84)), url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85") center/cover;
+      transition:opacity .8s ease, visibility .8s ease; }
+    .cover.opened { opacity:0; visibility:hidden; }
+    .cover-inner { width:min(88%,520px); }
+    .eyebrow { letter-spacing:.24em; text-transform:uppercase; font-size:.72rem; }
+    .cover h1 { font-family:"Sacramento",cursive; font-size:clamp(4.6rem,14vw,8rem); line-height:.82; font-weight:400; margin:.4em 0 .25em; }
+    .cover-date { font-family:"Cormorant Garamond",serif; font-size:1.15rem; letter-spacing:.12em; }
+    .open-button { margin-top:2.2rem; border:1px solid rgba(255,255,255,.7); border-radius:99px; background:rgba(255,255,255,.12); color:white; padding:.9rem 1.5rem; cursor:pointer; backdrop-filter:blur(8px); font:600 .78rem "Manrope"; letter-spacing:.08em; }
+    .hero { min-height:92vh; display:grid; align-content:center; justify-items:center; position:relative; overflow:hidden; text-align:center;
+      background:linear-gradient(rgba(247,243,234,.78),rgba(247,243,234,.95)), url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85") center/cover; }
+    .hero:before,.hero:after { content:""; position:absolute; width:240px; height:240px; border:1px solid rgba(185,151,91,.38); border-radius:50%; }
+    .hero:before { top:-145px; left:-125px; } .hero:after { bottom:-160px; right:-115px; }
+    .hero-inner { padding:5rem 1.2rem 3rem; }
+    .monogram { width:76px; height:76px; border:1px solid var(--gold); border-radius:50%; display:grid; place-items:center; margin:0 auto 1.6rem; font-family:"Cormorant Garamond"; font-size:1.55rem; }
+    .hero h2 { font-family:"Cormorant Garamond",serif; font-weight:500; font-size:clamp(3.7rem,12vw,7rem); line-height:.82; margin:.15em 0 .25em; }
+    .hero h2 em { display:block; font-family:"Sacramento"; color:#7d927d; font-weight:400; font-size:.72em; }
+    .hero p { max-width:570px; margin:1.3rem auto 0; line-height:1.9; color:#5e685f; }
+    .music { position:fixed; right:20px; bottom:20px; z-index:30; width:46px; height:46px; border:0; border-radius:50%; background:var(--ink); color:white; cursor:pointer; box-shadow:0 8px 25px rgba(31,51,43,.22); }
+    section { padding:5.5rem 1.2rem; }
+    .section-title { text-align:center; max-width:680px; margin:0 auto 2.5rem; }
+    .section-title span { color:var(--gold); font-size:.72rem; letter-spacing:.24em; text-transform:uppercase; }
+    .section-title h3 { font-family:"Cormorant Garamond"; font-size:clamp(2.4rem,7vw,4.2rem); margin:.35em 0; font-weight:500; }
+    .countdown { background:var(--ink); color:white; display:grid; justify-items:center; text-align:center; }
+    .countdown-grid { display:grid; grid-template-columns:repeat(4, minmax(65px,110px)); gap:.55rem; }
+    .count { border-top:1px solid rgba(255,255,255,.24); padding:.9rem .25rem; }
+    .count strong { display:block; font-family:"Cormorant Garamond"; font-size:clamp(2.2rem,8vw,4rem); line-height:1; }
+    .count small { font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; opacity:.65; }
+    .story { background:var(--paper); }
+    .cards { max-width:1000px; margin:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+    .card { background:#f3efe5; min-height:320px; border-radius:3px; overflow:hidden; position:relative; display:flex; align-items:flex-end; }
+    .card:first-child { background:linear-gradient(0deg,rgba(25,43,35,.72),transparent 65%),url("https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85") center/cover; }
+    .card:last-child { background:linear-gradient(0deg,rgba(25,43,35,.72),transparent 65%),url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85") center/cover; }
+    .card-copy { color:white; padding:1.8rem; } .card-copy h4 { font-family:"Cormorant Garamond"; font-size:2rem; margin:.15em 0; } .card-copy p { margin:0; font-size:.82rem; line-height:1.7; }
+    .event { background:#ece7db; }
+    .event-grid { max-width:900px; margin:auto; display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(31,51,43,.16); }
+    .event-item { padding:3rem 2rem; text-align:center; }
+    .event-item:first-child { border-right:1px solid rgba(31,51,43,.16); }
+    .event-item i { color:var(--gold); font-family:"Cormorant Garamond"; font-size:2.2rem; }
+    .event-item h4 { font-family:"Cormorant Garamond"; font-size:2rem; margin:.55em 0 .35em; }
+    .event-item p { line-height:1.8; font-size:.85rem; }
+    .map-button,.copy-button { border:1px solid var(--ink); background:transparent; color:var(--ink); border-radius:99px; padding:.75rem 1.1rem; cursor:pointer; margin:.25rem; font:600 .72rem "Manrope"; }
+    .rsvp { background:var(--ink); color:white; }
+    .rsvp-layout { max-width:900px; margin:auto; display:grid; grid-template-columns:.8fr 1.2fr; gap:3rem; align-items:start; }
+    .rsvp-layout h3 { font-family:"Cormorant Garamond"; font-size:clamp(2.7rem,8vw,4.8rem); line-height:.95; margin:.2em 0; font-weight:500; }
+    form { background:var(--paper); color:var(--ink); padding:1.5rem; border-radius:4px; }
+    input,textarea,select { width:100%; border:0; border-bottom:1px solid #d7d1c3; background:transparent; padding:.85rem .25rem; margin-bottom:.8rem; font:500 .85rem "Manrope"; color:var(--ink); outline:none; }
+    textarea { resize:vertical; min-height:90px; }
+    form button { width:100%; border:0; background:var(--ink); color:white; padding:.9rem; border-radius:99px; cursor:pointer; font:600 .78rem "Manrope"; }
+    .wishes { background:var(--paper); }
+    .wish-list { max-width:760px; margin:auto; display:grid; gap:.8rem; max-height:520px; overflow:auto; }
+    .wish { background:#f5f1e7; border-radius:4px; padding:1.1rem 1.2rem; animation:rise .45s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } }
+    .wish strong { font-family:"Cormorant Garamond"; font-size:1.15rem; } .wish small { float:right; color:#93978f; } .wish p { margin:.45rem 0 0; line-height:1.65; font-size:.85rem; }
+    footer { text-align:center; padding:3rem 1rem 5rem; background:var(--paper); font-family:"Cormorant Garamond"; font-size:1.2rem; }
+    .toast { position:fixed; left:50%; bottom:28px; z-index:60; transform:translate(-50%,100px); background:#17241e; color:white; border-radius:99px; padding:.75rem 1.1rem; font-size:.78rem; opacity:0; transition:.35s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:700px) {
+      section { padding:4.5rem 1rem; } .cards,.rsvp-layout { grid-template-columns:1fr; }
+      .card { min-height:280px; } .event-grid { grid-template-columns:1fr; }
+      .event-item:first-child { border-right:0; border-bottom:1px solid rgba(31,51,43,.16); }
+      .rsvp-layout { gap:1.5rem; } .countdown-grid { grid-template-columns:repeat(4,1fr); width:100%; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <div class="cover" id="cover">
+    <div class="cover-inner">
+      <div class="eyebrow">The Wedding of</div>
+      <h1>Nadia<br>&amp; Bagas</h1>
+      <div class="cover-date">20 . 06 . 2027</div>
+      <button class="open-button" id="openInvitation">BUKA UNDANGAN <span>↓</span></button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="monogram">N &amp; B</div>
+        <div class="eyebrow">We are getting married</div>
+        <h2>Nadia <em>&amp;</em> Bagas</h2>
+        <p>Dengan penuh rasa syukur, kami mengundang Anda untuk menyaksikan awal perjalanan baru kami.</p>
+      </div>
+    </section>
+
+    <section class="countdown">
+      <div class="section-title" style="color:white">
+        <span>Menuju hari bahagia</span>
+        <h3>Save the Date</h3>
+      </div>
+      <div class="countdown-grid">
+        <div class="count"><strong id="days">0</strong><small>Hari</small></div>
+        <div class="count"><strong id="hours">0</strong><small>Jam</small></div>
+        <div class="count"><strong id="minutes">0</strong><small>Menit</small></div>
+        <div class="count"><strong id="seconds">0</strong><small>Detik</small></div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="section-title"><span>Acara</span><h3>Merayakan Bersama</h3></div>
+      <div class="cards">
+        <article class="card"><div class="card-copy"><h4>Akad Nikah</h4><p>Minggu, 20 Juni 2027<br>Pukul 08.00 WIB</p></div></article>
+        <article class="card"><div class="card-copy"><h4>Resepsi</h4><p>Minggu, 20 Juni 2027<br>Pukul 11.00 - 14.00 WIB</p></div></article>
+      </div>
+    </section>
+
+    <section class="event">
+      <div class="section-title"><span>Lokasi</span><h3>Sangri-La Ballroom</h3></div>
+      <div class="event-grid">
+        <div class="event-item"><i>“</i><h4>Venue</h4><p>Jl. Gatot Subroto<br>Jakarta Selatan</p><button class="copy-button" id="copyAddress">Salin Alamat</button></div>
+        <div class="event-item"><i>⌖</i><h4>Petunjuk Arah</h4><p>Google Maps<br>Buka lokasi acara</p><a href="https://maps.google.com/?q=Jakarta+Selatan" target="_blank" rel="noreferrer"><button class="map-button">Buka Maps</button></a></div>
+      </div>
+    </section>
+
+    <section class="rsvp">
+      <div class="rsvp-layout">
+        <div><span class="eyebrow">Konfirmasi Kehadiran</span><h3>Will you join us?</h3><p style="line-height:1.8;opacity:.7">Mohon konfirmasi kehadiran Anda sebelum 10 Juni 2027.</p></div>
+        <form id="wishForm">
+          <input id="name" name="name" required maxlength="50" placeholder="Nama Anda" />
+          <select id="attendance" name="attendance" required><option value="" disabled selected>Konfirmasi kehadiran</option><option>Hadir</option><option>Tidak dapat hadir</option></select>
+          <textarea id="message" name="message" required maxlength="300" placeholder="Ucapan & doa untuk kami"></textarea>
+          <button type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="wishes" id="wishes">
+      <div class="section-title"><span>Ucapan</span><h3>Pesan untuk Kami</h3></div>
+      <div class="wish-list" id="wishList"></div>
+    </section>
+  </main>
+
+  <footer>With love, Nadia &amp; Bagas</footer>
+  <button class="music" id="musicButton" aria-label="Putar musik">♫</button>
+  <div class="toast" id="toast"></div>
+  <audio id="audio" loop preload="none"><source src="https://cdn.pixabay.com/audio/2022/10/30/audio_3b47eb7bb6.mp3" type="audio/mpeg"></audio>
+
+  <script>
+    const cover = document.getElementById('cover');
+    const audio = document.getElementById('audio');
+    const musicButton = document.getElementById('musicButton');
+    document.getElementById('openInvitation').addEventListener('click', () => {
+      cover.classList.add('opened');
+      document.body.classList.remove('locked');
+      audio.play().catch(() => {});
+      musicButton.textContent = '❚❚';
+    });
+    musicButton.addEventListener('click', () => {
+      if (audio.paused) { audio.play().catch(() => {}); musicButton.textContent = '❚❚'; }
+      else { audio.pause(); musicButton.textContent = '♫'; }
+    });
+
+    const eventDate = new Date('2027-06-20T08:00:00+07:00').getTime();
+    function countdown() {
+      const distance = Math.max(0, eventDate - Date.now());
+      document.getElementById('days').textContent = Math.floor(distance / 86400000);
+      document.getElementById('hours').textContent = Math.floor(distance / 3600000) % 24;
+      document.getElementById('minutes').textContent = Math.floor(distance / 60000) % 60;
+      document.getElementById('seconds').textContent = Math.floor(distance / 1000) % 60;
+    }
+    countdown(); setInterval(countdown, 1000);
+
+    const storageKey = 'nadia-bagas-wishes';
+    const defaults = [
+      {name:'Ayu & Raka', attendance:'Hadir', message:'Semoga menjadi keluarga yang bahagia, sakinah, mawaddah, warahmah.', time:'Baru saja'},
+      {name:'Dimas Pratama', attendance:'Hadir', message:'Selamat menempuh hidup baru! Semoga selalu dilimpahi kebahagiaan.', time:'10 menit lalu'}
+    ];
+    function getWishes() {
+      try { return JSON.parse(localStorage.getItem(storageKey)) || defaults; }
+      catch { return defaults; }
+    }
+    function escapeHtml(value) {
+      const div = document.createElement('div'); div.textContent = value; return div.innerHTML;
+    }
+    function renderWishes() {
+      document.getElementById('wishList').innerHTML = getWishes().map(w =>
+        `<article class="wish"><small>${escapeHtml(w.time || '')}</small><strong>${escapeHtml(w.name)}</strong><p>${escapeHtml(w.message)}</p></article>`
+      ).join('');
+    }
+    renderWishes();
+    document.getElementById('wishForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wishes = getWishes();
+      wishes.unshift({
+        name: document.getElementById('name').value.trim(),
+        attendance: document.getElementById('attendance').value,
+        message: document.getElementById('message').value.trim(),
+        time:'Baru saja'
+      });
+      localStorage.setItem(storageKey, JSON.stringify(wishes));
+      renderWishes(); event.target.reset();
+      showToast('Pesan berhasil dikirim');
+      document.getElementById('wishes').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    document.getElementById('copyAddress').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('Jl. Gatot Subroto, Jakarta Selatan'); showToast('Alamat berhasil disalin'); }
+      catch { showToast('Alamat: Jl. Gatot Subroto, Jakarta Selatan'); }
+    });
+    function showToast(text) {
+      const toast = document.getElementById('toast'); toast.textContent = text; toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
